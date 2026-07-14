@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viescence | Luxury French Perfumery & Scent Finder</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP for Smooth Card Fan Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Tailwind CSS Configuration for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#faf7f2',
+                            100: '#f3ece1',
+                            200: '#e5d7c3',
+                            300: '#d2bca0',
+                            400: '#be9e7c',
+                            500: '#ab815d',
+                            600: '#9b7050',
+                            700: '#815a41',
+                            800: '#694936',
+                            900: '#553c2e',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* GSAP Fan Carousel Custom Styles */
+        .fan-layout {
+            height: 28rem;
+            perspective: 1200px;
+        }
+        @media (min-width: 640px) {
+            .fan-layout { height: 32rem; }
+        }
+        @media (min-width: 1024px) {
+            .fan-layout { height: 38rem; }
+        }
+
+        .fan-card {
+            position: absolute;
+            width: 11rem;
+            height: 17rem;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+            transform-origin: bottom center;
+            background: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: border-color 0.3s;
+        }
+        @media (min-width: 640px) {
+            .fan-card {
+                width: 13rem;
+                height: 20rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .fan-card {
+                width: 16rem;
+                height: 24rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-brand-50 text-neutral-800 flex flex-col min-h-screen">
+
+    <!-- NAV BAR -->
+    <header class="sticky top-0 z-50 bg-brand-50/90 backdrop-blur-md border-b border-brand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="serif-title text-2xl font-bold tracking-widest text-brand-900 flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-brand-600"></i>
+                        VIESCENCE
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-sm font-medium text-brand-900 hover:text-brand-600 transition-colors uppercase tracking-wider">หน้าแรก</a>
+                    <a href="#about" class="text-sm font-medium text-neutral-600 hover:text-brand-600 transition-colors uppercase tracking-wider">เรื่องราวของเรา</a>
+                    <a href="#collections" class="text-sm font-medium text-neutral-600 hover:text-brand-600 transition-colors uppercase tracking-wider">คอลเลกชัน</a>
+                    <a href="#scent-finder" class="text-sm font-medium text-neutral-600 hover:text-brand-600 transition-colors uppercase tracking-wider">ค้นหากลิ่นของคุณ</a>
+                    <a href="#reviews" class="text-sm font-medium text-neutral-600 hover:text-brand-600 transition-colors uppercase tracking-wider">รีวิว</a>
+                    <a href="#contact" class="text-sm font-medium text-neutral-600 hover:text-brand-600 transition-colors uppercase tracking-wider">ติดต่อเรา</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="hidden md:flex items-center gap-4">
+                    <button onclick="toggleCartModal()" class="relative p-2 text-brand-900 hover:text-brand-600 transition-colors">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        <span id="cart-badge" class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white bg-brand-600 rounded-full hidden">0</span>
+                    </button>
+                    <a href="#scent-finder" class="bg-brand-900 text-brand-50 hover:bg-brand-800 px-5 py-2.5 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-300 transform hover:scale-105">
+                        Scent Finder
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button onclick="toggleCartModal()" class="relative p-2 text-brand-900">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        <span id="cart-badge-mobile" class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white bg-brand-600 rounded-full hidden">0</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="p-2 text-brand-900 focus:outline-none">
+                        <i id="menu-icon" data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-50 border-t border-brand-100 px-4 pt-2 pb-6 space-y-3 transition-all duration-300">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 text-base font-medium text-brand-900 hover:bg-brand-100 rounded-lg">หน้าแรก</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 text-base font-medium text-neutral-600 hover:bg-brand-100 rounded-lg">เรื่องราวของเรา</a>
+            <a href="#collections" onclick="toggleMobileMenu()" class="block px-3 py-2 text-base font-medium text-neutral-600 hover:bg-brand-100 rounded-lg">คอลเลกชัน</a>
+            <a href="#scent-finder" onclick="toggleMobileMenu()" class="block px-3 py-2 text-base font-medium text-neutral-600 hover:bg-brand-100 rounded-lg">ค้นหากลิ่นของคุณ</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block px-3 py-2 text-base font-medium text-neutral-600 hover:bg-brand-100 rounded-lg">รีวิว</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 text-base font-medium text-neutral-600 hover:bg-brand-100 rounded-lg">ติดต่อเรา</a>
+            <div class="pt-4 border-t border-brand-100">
+                <a href="#scent-finder" onclick="toggleMobileMenu()" class="block w-full text-center bg-brand-900 text-brand-50 py-3 rounded-xl font-semibold">
+                    ค้นหากลิ่นที่ใช่ของคุณ (Scent Finder)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden bg-brand-100">
+        <!-- Visual background patterns -->
+        <div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-30" style="background-image: url('https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&q=80&w=1920');"></div>
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-300 rounded-full filter blur-3xl opacity-30 animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-brand-400 rounded-full filter blur-3xl opacity-20 animate-pulse delay-700"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center z-10">
+            <span class="inline-block text-xs sm:text-sm font-semibold tracking-widest text-brand-800 uppercase mb-4 px-3 py-1 bg-brand-200/50 rounded-full">
+                The Art of Liquid Poetry
+            </span>
+            <h1 class="serif-title text-4xl sm:text-6xl lg:text-7xl font-extrabold text-brand-950 tracking-tight leading-none mb-6">
+                สะท้อนตัวตนผ่าน<br><span class="text-brand-700">ศิลปะแห่งกลิ่นหอม</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-neutral-600 mb-10 leading-relaxed">
+                เพราะกลิ่นหอมไม่ใช่แค่เครื่องสำอาง แต่คือ "ความทรงจำและตัวตน" ค้นพบน้ำหอมพรีเมียมคราฟต์ที่ปรุงแต่งอย่างพิถีพิถันจากส่วนผสมธรรมชาติที่ดีที่สุดจากทั่วทุกมุมโลก
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#collections" class="w-full sm:w-auto bg-brand-900 hover:bg-brand-800 text-brand-50 px-8 py-4 rounded-full font-semibold shadow-lg shadow-brand-950/20 transition-all duration-300 transform hover:-translate-y-0.5">
+                    เลือกชมคอลเลกชัน
+                </a>
+                <a href="#scent-finder" class="w-full sm:w-auto bg-white/80 hover:bg-white text-brand-900 border border-brand-200 px-8 py-4 rounded-full font-semibold backdrop-blur-sm transition-all duration-300 transform hover:-translate-y-0.5">
+                    ค้นหากลิ่นด้วยระบบ AI Finder
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES BRIEF -->
+    <section class="py-12 bg-white border-y border-brand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="flex items-center gap-4 p-4">
+                    <div class="flex-shrink-0 bg-brand-100 p-3 rounded-full text-brand-750">
+                        <i data-lucide="flower" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-brand-900">ส่วนผสมจากธรรมชาติ 100%</h4>
+                        <p class="text-xs text-neutral-500">สกัดอย่างประณีตและเป็นมิตรต่อสิ่งแวดล้อม</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4">
+                    <div class="flex-shrink-0 bg-brand-100 p-3 rounded-full text-brand-750">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-brand-900">ติดทนนานกว่า 12 ชั่วโมง</h4>
+                        <p class="text-xs text-neutral-500">สูตรปรุงพิเศษที่มีความเข้มข้นระดับ Extrait de Parfum</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4">
+                    <div class="flex-shrink-0 bg-brand-100 p-3 rounded-full text-brand-750">
+                        <i data-lucide="sparkle" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-brand-900">ปรุงขึ้นเฉพาะบุคคล</h4>
+                        <p class="text-xs text-neutral-500">มีเอกลักษณ์ไม่ซ้ำใคร สะท้อนความเป็นเอกัตบุคคล</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 bg-brand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Visual Left -->
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-brand-200 rounded-3xl transform -rotate-2"></div>
+                    <div class="relative h-[480px] rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=800" 
+                             alt="[ภาพการสกัดและผสมน้ำหอม]" 
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+                
+                <!-- Content Right -->
+                <div class="space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Our Heritage & Story</span>
+                    <h2 class="serif-title text-3xl sm:text-4xl font-bold text-brand-950">
+                        จากตำนานความประณีต<br>สู่นิยามความหอมบทใหม่
+                    </h2>
+                    <p class="text-neutral-600 leading-relaxed">
+                        Viescence เริ่มต้นจากห้องแล็บเล็ก ๆ ในกรุงปารีส ด้วยความหลงใหลในศิลปะการปรุงน้ำหอมยุคคลาสสิก เรานำศาสตร์โบราณมาผสานเข้ากับเทคโนโลยีสมัยใหม่ เพื่อค้นหาความลงตัวของธรรมชาติในทุกตารางมิลลิเมตร
+                    </p>
+                    <p class="text-neutral-600 leading-relaxed">
+                        น้ำหอมทุกขวดของเราเป็นงานคราฟต์ที่ถูกบรรจุในขวดแก้วเจียระไนชั้นดี ใช้พลังงานสะอาดในการขับเคลื่อน และคำนึงถึงความยั่งยืนของสังคมเพื่อส่งต่อสิ่งดี ๆ คืนสู่ผืนแผ่นดินที่มอบวัตถุดิบอันล้ำค่าให้แก่เรา
+                    </p>
+                    
+                    <div class="border-t border-brand-200 pt-6 mt-8">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <h5 class="serif-title text-3xl font-bold text-brand-900">10+</h5>
+                                <p class="text-sm text-neutral-500">ปีแห่งการรังสรรค์</p>
+                            </div>
+                            <div>
+                                <h5 class="serif-title text-3xl font-bold text-brand-900">25k+</h5>
+                                <p class="text-sm text-neutral-500">ความประทับใจจากลูกค้า</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE GSAP FAN CAROUSEL COLLECTIONS SECTION -->
+    <section id="collections" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Premium Fan Carousel</span>
+                <h2 class="serif-title text-3xl sm:text-4xl font-bold text-brand-950 mt-2">
+                    คอลเลกชันศิลปะแห่งกลิ่นหอม
+                </h2>
+                <p class="text-neutral-500 mt-4 text-sm sm:text-base">
+                    ใช้เมาส์ชี้เพื่อพัดขยายดูรายละเอียดน้ำหอมแต่ละกลิ่น หรือกดปุ่มลูกศรเพื่อสลับหน้าคอลเลกชัน
+                </p>
+            </div>
+
+            <!-- GSAP Fan Wrapper -->
+            <div class="flex flex-col items-center w-full relative z-20">
+                <div class="flex items-center justify-center w-full max-w-[90rem]">
+                    <div id="fan-container" class="fan-layout flex relative justify-center items-center w-full max-w-[80rem]">
+                        <!-- Cards will be dynamically rendered here via Javascript to fully support the dynamic properties and GSAP logic -->
+                    </div>
+                </div>
+
+                <!-- Carousel Pagination Controls -->
+                <div class="flex items-center justify-center gap-6 mt-12 z-30">
+                    <button onclick="cycleCarousel('left')" class="w-12 h-12 flex items-center justify-center rounded-full border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-700 shadow-sm transition-all active:scale-95">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <div id="carousel-dots" class="flex items-center gap-2">
+                        <!-- Dynamic dots -->
+                    </div>
+                    <button onclick="cycleCarousel('right')" class="w-12 h-12 flex items-center justify-center rounded-full border border-neutral-200 bg-white hover:bg-neutral-50 text-neutral-700 shadow-sm transition-all active:scale-95">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCENT FINDER (INTERACTIVE QUIZ) -->
+    <section id="scent-finder" class="py-24 bg-brand-100 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Discover Your Signature</span>
+                <h2 class="serif-title text-3xl sm:text-4xl font-bold text-brand-950 mt-2">
+                    แบบทดสอบค้นหากลิ่นที่ใช่
+                </h2>
+                <p class="text-neutral-600 mt-2 text-sm sm:text-base">
+                    ตอบคำถามสั้นๆ 3 ข้อเพื่อค้นหาแนวกลิ่นที่สะท้อนถึงคาแรกเตอร์ของคุณได้อย่างแท้จริง
+                </p>
+            </div>
+
+            <!-- Quiz Container -->
+            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-brand-200">
+                
+                <!-- Progress Bar -->
+                <div class="w-full bg-neutral-100 rounded-full h-1.5 mb-8">
+                    <div id="quiz-progress" class="bg-brand-600 h-1.5 rounded-full transition-all duration-300" style="width: 33%"></div>
+                </div>
+
+                <!-- Quiz Steps -->
+                <div id="quiz-steps">
+                    <!-- Step 1 -->
+                    <div id="step-1" class="space-y-6">
+                        <h4 class="text-xl font-bold text-brand-950 text-center">คำถามข้อที่ 1: คุณชอบบรรยากาศแบบไหนมากที่สุด?</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="nextStep(1, 'fresh')" class="p-6 text-left border-2 border-brand-100 hover:border-brand-600 rounded-2xl hover:bg-brand-50 transition-all text-neutral-700 font-medium">
+                                🏖️ ริมชายทะเลรับลมเย็นๆ สดชื่น
+                            </button>
+                            <button onclick="nextStep(1, 'floral')" class="p-6 text-left border-2 border-brand-100 hover:border-brand-600 rounded-2xl hover:bg-brand-50 transition-all text-neutral-700 font-medium">
+                                🌸 สวนดอกไม้บานสะพรั่งยามเช้า
+                            </button>
+                            <button onclick="nextStep(1, 'oriental')" class="p-6 text-left border-2 border-brand-100 hover:border-brand-600 rounded-2xl hover:bg-brand-50 transition-all text-neutral-700 font-medium">
+                                🕯️ คาเฟ่แสงสลัวอันอบอุ่นและมีเสน่ห์
+                            </button>
+                            <button onclick="nextStep(1, 'woody')" class="p-6 text-left border-2 border-brand-100 hover:border-brand-600 rounded-2xl hover:bg-brand-50 transition-all text-neutral-700 font-medium">
+                                🌲 เดินป่าที่มีหมอกบางๆ หลังฝนตก
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div id="step-2" class="hidden space-y-6">
+                        <h4 class="text-xl font-bold text-brand-950 text-center">คำถามข้อที่ 2: สไตล์การแต่งตัวหลักของคุณเป็นแบบใด?</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="nextStep(2, 'fresh')" class="p-6 text-left border-2 border-brand-100 hover:border-brand-600 rounded-2xl hover:bg-brand-50 transition-all text-neutral-700 font-medium">
+                                👕 Casual & Minimal สบายๆ เรียบง่าย
+                            </button>
+                            <button onclick="nextStep(2, 'floral')" class="p-6 text-left border-2 border-brand-100 hover:border-brand-600 rounded-2xl hover:bg-brand-50 transition-all text-neutral-700 font-medium">
+                                👗 Elegant & Sweet หวานละมุน อ่อนโยน
+                            </button>
+                            <button onclick="nextStep(2, 'oriental')" class="p-6 text-left border-2 border-brand-100 hover:border-brand-600 rounded-2xl hover:bg-brand-50 transition-all text-neutral-700 font-medium">
+                                👠 Mysterious & Sexy ทันสมัย น่าค้นหา
+                            </button>
+                            <button onclick="nextStep(2, 'woody')" class="p-6 text-left border-2 border-brand-100 hover:border-brand-600 rounded-2xl hover:bg-brand-50 transition-all text-neutral-700 font-medium">
+                                🕶️ Classic & Smart มีระดับ เป็นระเบียบ
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div id="step-3" class="hidden space-y-6">
+                        <h4 class="text-xl font-bold text-brand-950 text-center">คำถามข้อที่ 3: ผู้คนมักจะจดจำคุณจากบุคลิกแบบใด?</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="calculateResult('fresh')" class="p-6 text-left border-2 border-brand-100 hover:border-brand-600 rounded-2xl hover:bg-brand-50 transition-all text-neutral-700 font-medium">
+                                😊 ร่าเริง สดใส เข้าถึงง่าย
+                            </button>
+                            <button onclick="calculateResult('floral')" class="p-6 text-left border-2 border-brand-100 hover:border-brand-600 rounded-2xl hover:bg-brand-50 transition-all text-neutral-700 font-medium">
+                                🕊️ มีความเมตตา นุ่มนวล ดูมีมารยาท
+                            </button>
+                            <button onclick="calculateResult('oriental')" class="p-6 text-left border-2 border-brand-100 hover:border-brand-600 rounded-2xl hover:bg-brand-50 transition-all text-neutral-700 font-medium">
+                                🍷 มั่นใจในตัวเองสูง มีเสน่ห์เฉพาะตัว
+                            </button>
+                            <button onclick="calculateResult('woody')" class="p-6 text-left border-2 border-brand-100 hover:border-brand-600 rounded-2xl hover:bg-brand-50 transition-all text-neutral-700 font-medium">
+                                💼 สุขุม นิ่งลึก น่าเชื่อถือและอบอุ่น
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Result Step -->
+                    <div id="quiz-result" class="hidden text-center space-y-6">
+                        <div class="w-20 h-20 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="sparkles" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="serif-title text-3xl font-bold text-brand-950">กลิ่นที่ใช่สำหรับคุณคือ...</h3>
+                        <div id="result-badge" class="inline-block px-4 py-2 bg-brand-200 text-brand-900 rounded-full font-bold uppercase tracking-widest text-sm mb-4"></div>
+                        <h4 id="result-perfume" class="serif-title text-2xl font-bold text-brand-800"></h4>
+                        <p id="result-desc" class="text-neutral-600 max-w-md mx-auto leading-relaxed"></p>
+                        
+                        <div class="pt-6 flex flex-col sm:flex-row gap-4 justify-center">
+                            <button id="add-result-to-cart" class="bg-brand-900 hover:bg-brand-800 text-brand-50 px-8 py-3 rounded-xl font-semibold transition-all">
+                                ซื้อกลิ่นนี้ทันที
+                            </button>
+                            <button onclick="resetQuiz()" class="text-neutral-500 hover:text-brand-900 text-sm font-semibold transition-colors">
+                                ทำแบบทดสอบอีกครั้ง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="reviews" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Customer Testimonials</span>
+                <h2 class="serif-title text-3xl sm:text-4xl font-bold text-brand-950 mt-2">
+                    ความคิดเห็นจากลูกค้าของเรา
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-brand-50 p-8 rounded-2xl border border-brand-100 space-y-4">
+                    <div class="flex text-yellow-400">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-neutral-600 italic text-sm leading-relaxed">
+                        "ลองใช้ Soleil d'Ambre แล้วประทับใจมากค่ะ เดินไปไหนคนก็ทักว่าตัวหอมจัง กลิ่นดูแพงและมีระดับมาก ละมุนสุดๆ แนะนำเลยค่ะ"
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-brand-200">
+                        <div class="w-10 h-10 rounded-full bg-brand-300 flex items-center justify-center font-bold text-brand-900">
+                            ก
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm text-neutral-800">คุณกัญญาภัทร ม.</h5>
+                            <p class="text-[10px] text-neutral-400">ลูกค้าผู้ใช้จริง</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-brand-50 p-8 rounded-2xl border border-brand-100 space-y-4">
+                    <div class="flex text-yellow-400">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-neutral-600 italic text-sm leading-relaxed">
+                        "Midnight Velvet คือที่สุด กลิ่นมีความอบอุ่นและเซ็กซี่มาก ฉีดตอนกลางคืนไปดินเนอร์แล้วมีสปอตไลท์ส่องทันที ติดทนนานข้ามวันเลยครับ"
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-brand-200">
+                        <div class="w-10 h-10 rounded-full bg-brand-300 flex items-center justify-center font-bold text-brand-900">
+                            ธ
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm text-neutral-800">คุณธนภพ อ.</h5>
+                            <p class="text-[10px] text-neutral-400">ลูกค้าผู้ใช้จริง</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-brand-50 p-8 rounded-2xl border border-brand-100 space-y-4">
+                    <div class="flex text-yellow-400">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-neutral-600 italic text-sm leading-relaxed">
+                        "ชอบฟังก์ชันค้นหาแนวกลิ่นผ่าน Scent Finder มากค่ะ ระบบเลือก Jardin de Pluie ให้ พอได้ของมาคือชอบมาก สดชื่นตรงสเปกที่สุดค่ะ"
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-brand-200">
+                        <div class="w-10 h-10 rounded-full bg-brand-300 flex items-center justify-center font-bold text-brand-900">
+                            ร
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm text-neutral-800">คุณรพีพร พ.</h5>
+                            <p class="text-[10px] text-neutral-400">ลูกค้าผู้ใช้จริง</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 bg-brand-50 border-t border-brand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Info Left -->
+                <div class="space-y-8">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Get in Touch</span>
+                        <h2 class="serif-title text-3xl sm:text-4xl font-bold text-brand-950 mt-2">
+                            เข้ามาปรึกษาเรื่องกลิ่นหอมกับผู้เชี่ยวชาญของเรา
+                        </h2>
+                        <p class="text-neutral-500 mt-4 text-sm leading-relaxed">
+                            คุณสามารถจองคิวเวิร์กชอปปรุงน้ำหอมของคุณเอง หรือสอบถามข้อมูลเพิ่มเติมเกี่ยวกับโปรโมชันพิเศษได้ตลอดเวลา
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-brand-200/50 p-3 rounded-full text-brand-900">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-xs text-neutral-400 uppercase tracking-widest">Viescence Flagship Store</h5>
+                                <p class="text-sm font-medium text-brand-950">ห้างสรรพสินค้าสยามพารากอน ชั้น 1 กรุงเทพฯ</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="bg-brand-200/50 p-3 rounded-full text-brand-900">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-xs text-neutral-400 uppercase tracking-widest">Call Center</h5>
+                                <p class="text-sm font-medium text-brand-950">02-123-4567 (09:00 - 21:00 น.)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="bg-brand-200/50 p-3 rounded-full text-brand-900">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-xs text-neutral-400 uppercase tracking-widest">Email Support</h5>
+                                <p class="text-sm font-medium text-brand-950">support@viescence.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Right -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-brand-100">
+                    <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-neutral-500 uppercase tracking-wider mb-2">ชื่อของคุณ</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-neutral-500 uppercase tracking-wider mb-2">อีเมลติดต่อ</label>
+                            <input type="email" required class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-neutral-500 uppercase tracking-wider mb-2">ข้อความ / สิ่งที่คุณอยากปรึกษา</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-900 hover:bg-brand-800 text-brand-50 py-3.5 rounded-xl font-bold transition-all shadow-md shadow-brand-900/10">
+                            ส่งข้อความ
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-950 text-brand-100 py-16 border-t border-brand-900 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="space-y-4 md:col-span-2">
+                    <h4 class="serif-title text-2xl font-bold text-brand-50 tracking-wider">VIESCENCE</h4>
+                    <p class="text-sm text-brand-300 max-w-sm leading-relaxed">
+                        แบรนด์น้ำหอมที่มุ่งเน้นความเป็นธรรมชาติ นวัตกรรมการวิเคราะห์กลิ่นเฉพาะตัว และความยั่งยืนในทุกขั้นตอนการผลิต
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold text-brand-50 uppercase tracking-wider mb-4">บริการเสริม</h5>
+                    <ul class="space-y-2 text-sm text-brand-300">
+                        <li><a href="#scent-finder" class="hover:text-white transition-colors">Scent Finder (AI ค้นหากลิ่น)</a></li>
+                        <li><a href="#collections" class="hover:text-white transition-colors">รับทำของขวัญสำหรับองค์กร</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">เวิร์กชอปเรียนปรุงน้ำหอม</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold text-brand-50 uppercase tracking-wider mb-4">ติดตามเรา</h5>
+                    <div class="flex gap-4">
+                        <a href="#" class="hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-brand-900 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-400 gap-4">
+                <p>&copy; 2026 Viescence Perfumerie. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white">ข้อกำหนดการใช้งาน</a>
+                    <a href="#" class="hover:text-white">นโยบายความเป็นส่วนตัว</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART MODAL (SHOPPING BAG) -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex justify-end transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div class="w-full max-w-md bg-white h-full shadow-2xl p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-neutral-100">
+                    <h3 class="serif-title text-xl font-bold text-brand-950 flex items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        ตะกร้าสินค้าของคุณ
+                    </h3>
+                    <button onclick="toggleCartModal()" class="p-2 text-neutral-400 hover:text-neutral-900">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <div id="cart-items" class="mt-6 space-y-4 max-h-[60vh] overflow-y-auto">
+                    <!-- Dynamic cart items will appear here -->
+                    <p id="empty-cart-text" class="text-center text-neutral-400 py-8">ไม่มีสินค้าในตะกร้าของคุณ</p>
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="border-t border-neutral-100 pt-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="font-semibold text-neutral-600">ยอดรวมทั้งหมด</span>
+                    <span id="cart-total" class="text-xl font-bold text-brand-950">฿0</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-brand-900 hover:bg-brand-800 text-brand-50 py-4 rounded-xl font-bold transition-all text-center block">
+                    ดำเนินการชำระเงิน
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION SYSTEM -->
+    <div id="notification-toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-neutral-900 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-2xl transition-all duration-300 translate-y-20 opacity-0 z-50 flex items-center gap-2">
+        <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+        <span id="notification-message">เพิ่มสินค้าลงในตะกร้าแล้ว!</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ------------------ MOBILE MENU ------------------
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            
+            if (menu.classList.contains('hidden')) {
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        }
+
+        // ------------------ TOAST NOTIFICATION ------------------
+        function showNotification(message) {
+            const toast = document.getElementById('notification-toast');
+            const toastMsg = document.getElementById('notification-message');
+            toastMsg.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // ------------------ CAROUSEL DATA & LOGIC (VANILLA JS PORT OF REACT COMPONENT) ------------------
+        const CAROUSEL_CARDS = [
+            { name: "Soleil d'Ambre", price: 3450, tag: "Best Seller", imgUrl: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&h=700&fit=crop", type: "Floral & Woody", note: "Bergamot, Jasmin, Sandalwood" },
+            { name: "Midnight Velvet", price: 3890, tag: "Limited Edition", imgUrl: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=400&h=700&fit=crop", type: "Oriental & Mystic", note: "Black Pepper, Turkish Rose, Oud" },
+            { name: "Jardin de Pluie", price: 2990, tag: "Fresh Pick", imgUrl: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400&h=700&fit=crop", type: "Fresh & Citrus", note: "Grapefruit, Sea Salt, White Musk" },
+            { name: "Rose Éternelle", price: 3600, tag: "Romantic Choice", imgUrl: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400&h=700&fit=crop", type: "Sweet Floral", note: "Red Rose, Lychee, Cashmere Wood" },
+            { name: "Oud Mystique", price: 4200, tag: "Premium Blend", imgUrl: "https://images.unsplash.com/photo-1547887537-6158d64c35b3?w=400&h=700&fit=crop", type: "Deep & Woody", note: "Incense, Saffron, Dark Oud" },
+            { name: "Citrus Sauvage", price: 3100, tag: "Daily Freshness", imgUrl: "https://images.unsplash.com/photo-1615396879814-480bc0976020?w=400&h=700&fit=crop", type: "Zesty Herbaceous", note: "Lime, Basil, Vetiver" },
+            { name: "Neroli Breeze", price: 3250, tag: "Relaxing Vibe", imgUrl: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=400&h=700&fit=crop", type: "Citrus Floral", note: "Neroli, Petitgrain, Ambergris" },
+            { name: "Vanille Céleste", price: 3700, tag: "Gourmand Sweet", imgUrl: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400&h=700&fit=crop", type: "Sweet Warm", note: "Orchid, Bourbon Vanilla, Benzoin" }
+        ];
+
+        const MAX_VISIBLE = 7;
+        const HALF = 3;
+        const FAN_POSITIONS = [
+            { rot: -21, scale: 0.7756, x: -30, y: 7.3, zIndex: 1 },
+            { rot: -14, scale: 0.8498, x: -22, y: 4.0, zIndex: 2 },
+            { rot: -7,  scale: 0.9346, x: -11, y: 1.3, zIndex: 3 },
+            { rot: 0,   scale: 1.0,    x: 0,   y: 0.0, zIndex: 10 },
+            { rot: 7,   scale: 0.9346, x: 11,  y: 1.3, zIndex: 3 },
+            { rot: 14,  scale: 0.8498, x: 22,  y: 4.0, zIndex: 2 },
+            { rot: 21,  scale: 0.7756, x: 30,  y: 7.3, zIndex: 1 },
+        ];
+
+        let centerIndex = HALF;
+        let isAnimating = false;
+        let activeHoverSlot = null;
+        let leaveTimer = null;
+
+        function getResponsiveMultiplier(width) {
+            if (width < 480) return 0.28;
+            if (width < 640) return 0.38;
+            if (width < 768) return 0.5;
+            if (width < 1024) return 0.75;
+            return 1.0;
+        }
+
+        function getHeightMultiplier(width) {
+            let idealPx = width < 480 ? 352 : width < 640 ? 416 : width < 768 ? 448 : width < 1024 ? 544 : 608;
+            const available = window.innerHeight * 0.7;
+            if (available >= idealPx) return 1;
+            return available / idealPx;
+        }
+
+        function getVisibleMap(center) {
+            const map = new Map();
+            const total = CAROUSEL_CARDS.length;
+            for (let slot = 0; slot < MAX_VISIBLE; slot++) {
+                const idx = ((center + slot - HALF) % total + total) % total;
+                map.set(idx, slot);
+            }
+            return map;
+        }
+
+        // Render cards once to container
+        function initCarousel() {
+            const container = document.getElementById('fan-container');
+            container.innerHTML = '';
+
+            CAROUSEL_CARDS.forEach((card, index) => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = `fan-card absolute transition-opacity duration-300 opacity-0`;
+                cardDiv.setAttribute('data-card-index', index);
+                cardDiv.innerHTML = `
+                    <div class="relative w-full h-full overflow-hidden flex flex-col justify-end group">
+                        <img src="${card.imgUrl}" alt="${card.name}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 z-0" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent z-10"></div>
+                        <span class="absolute top-3 left-3 bg-brand-900/95 text-brand-100 text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full z-20 backdrop-blur-sm shadow-sm">${card.tag}</span>
+                        <div class="relative z-20 p-4 text-white text-left">
+                            <span class="text-[10px] text-brand-300 font-bold uppercase tracking-widest">${card.type}</span>
+                            <h4 class="serif-title text-base sm:text-lg font-bold tracking-wide mt-0.5">${card.name}</h4>
+                            <p class="text-[11px] text-neutral-300 font-medium mb-2 truncate">Note: ${card.note}</p>
+                            <div class="flex items-center justify-between mt-2 pt-2 border-t border-white/10">
+                                <span class="text-sm font-extrabold text-brand-200">฿${card.price.toLocaleString()}</span>
+                                <button onclick="event.stopPropagation(); addToCart('${card.name}', ${card.price})" class="bg-brand-500 hover:bg-brand-600 text-white p-1.5 rounded-lg transition-colors flex items-center justify-center">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(cardDiv);
+            });
+
+            updateCarouselLayout(true);
+            renderDots();
+            setupHoverListeners();
+        }
+
+        function renderDots() {
+            const dotsContainer = document.getElementById('carousel-dots');
+            dotsContainer.innerHTML = '';
+            CAROUSEL_CARDS.forEach((_, i) => {
+                const dot = document.createElement('span');
+                dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === centerIndex ? 'bg-brand-900 scale-125' : 'bg-neutral-300'}`;
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateCarouselLayout(isFirstMount = false, direction = "right") {
+            const container = document.getElementById('fan-container');
+            const cardElements = Array.from(container.querySelectorAll('.fan-card'));
+            const visibleMap = getVisibleMap(centerIndex);
+            
+            const multiplier = getResponsiveMultiplier(window.innerWidth);
+            const hMult = getHeightMultiplier(window.innerWidth);
+
+            isAnimating = true;
+            let completedCount = 0;
+
+            cardElements.forEach((card) => {
+                const cardIdx = parseInt(card.getAttribute('data-card-index'));
+                const slot = visibleMap.get(cardIdx);
+
+                if (slot !== undefined) {
+                    const base = FAN_POSITIONS[slot];
+                    const target = {
+                        x: `${base.x * multiplier}rem`,
+                        y: `${base.y * hMult}rem`,
+                        rotation: base.rot,
+                        scale: base.scale,
+                        opacity: 1,
+                        zIndex: base.zIndex
+                    };
+
+                    if (isFirstMount) {
+                        gsap.set(card, { x: 0, y: `${12 * hMult}rem`, rotation: 0, scale: 0.5, opacity: 0 });
+                        gsap.to(card, {
+                            ...target,
+                            duration: 1.0,
+                            ease: "elastic.out(1.05,.78)",
+                            delay: 0.1 + slot * 0.05,
+                            onComplete: () => {
+                                completedCount++;
+                                if (completedCount >= MAX_VISIBLE) isAnimating = false;
+                            }
+                        });
+                    } else {
+                        // Check if it was previously hidden/invisible (fading in)
+                        if (parseFloat(gsap.getProperty(card, "opacity")) === 0) {
+                            const enterX = direction === "right" ? 40 : -40;
+                            gsap.set(card, { x: `${enterX}rem`, y: `${base.y * hMult}rem`, rotation: direction === "right" ? 30 : -30, scale: 0.5, opacity: 0 });
+                        }
+                        gsap.to(card, {
+                            ...target,
+                            duration: 0.5,
+                            ease: "power2.out",
+                            onComplete: () => {
+                                completedCount++;
+                                if (completedCount >= MAX_VISIBLE) isAnimating = false;
+                            }
+                        });
+                    }
+                } else {
+                    // Slide out if visible
+                    if (parseFloat(gsap.getProperty(card, "opacity")) > 0) {
+                        const exitX = direction === "right" ? -40 : 40;
+                        gsap.to(card, {
+                            x: `${exitX}rem`,
+                            opacity: 0,
+                            scale: 0.5,
+                            rotation: direction === "right" ? -30 : 30,
+                            duration: 0.4,
+                            ease: "power2.in",
+                            zIndex: 0
+                        });
+                    } else {
+                        gsap.set(card, { opacity: 0, scale: 0.3, x: 0, y: 0, zIndex: 0 });
+                    }
+                }
+            });
+        }
+
+        function updateHoverLayout(hoveredSlot) {
+            const container = document.getElementById('fan-container');
+            const cardElements = Array.from(container.querySelectorAll('.fan-card'));
+            const visibleMap = getVisibleMap(centerIndex);
+            
+            const mult = getResponsiveMultiplier(window.innerWidth);
+            const hM = getHeightMultiplier(window.innerWidth);
+            const centerSlot = HALF;
+
+            // Get active visible entries in slot order
+            const visibleEntries = cardElements
+                .map(el => ({ el, slot: visibleMap.get(parseInt(el.getAttribute('data-card-index'))) }))
+                .filter(item => item.slot !== undefined)
+                .sort((a, b) => a.slot - b.slot);
+
+            visibleEntries.forEach(({ el, slot }) => {
+                const base = FAN_POSITIONS[slot];
+                let targetX = base.x * mult;
+                let targetY = base.y * hM;
+                let targetRot = base.rot;
+                let targetScale = base.scale;
+                let delay = 0;
+
+                if (hoveredSlot !== null) {
+                    const distance = Math.abs(slot - hoveredSlot);
+                    delay = distance * 0.02;
+
+                    if (slot === hoveredSlot) {
+                        targetY -= 2.2 * hM;
+                        targetScale *= 1.08;
+                    } else {
+                        const normalized = (slot - centerSlot) / centerSlot;
+                        const pushStrength = 6 * (1 - Math.abs(normalized)) * (1 + 0.2 * Math.max(0, 3 - distance));
+
+                        if (slot < hoveredSlot) {
+                            targetX -= pushStrength * mult;
+                            targetRot -= 3 / (distance + 1);
+                        } else {
+                            targetX += pushStrength * mult;
+                            targetRot += 3 / (distance + 1);
+                        }
+                    }
+                } else {
+                    delay = Math.abs(slot - centerSlot) * 0.02;
+                }
+
+                gsap.to(el, {
+                    x: `${targetX}rem`,
+                    y: `${targetY}rem`,
+                    rotation: targetRot,
+                    scale: targetScale,
+                    duration: 0.4,
+                    delay,
+                    ease: "power2.out",
+                    overwrite: "auto"
+                });
+            });
+        }
+
+        function setupHoverListeners() {
+            const container = document.getElementById('fan-container');
+            const cardElements = Array.from(container.querySelectorAll('.fan-card'));
+
+            cardElements.forEach((el) => {
+                el.addEventListener('mouseenter', () => {
+                    if (isAnimating) return;
+                    const cardIdx = parseInt(el.getAttribute('data-card-index'));
+                    const visibleMap = getVisibleMap(centerIndex);
+                    const slot = visibleMap.get(cardIdx);
+
+                    if (slot !== undefined) {
+                        if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
+                        activeHoverSlot = slot;
+                        updateHoverLayout(slot);
+                    }
+                });
+            });
+
+            container.addEventListener('mouseleave', () => {
+                if (isAnimating) return;
+                if (leaveTimer) clearTimeout(leaveTimer);
+                leaveTimer = setTimeout(() => {
+                    activeHoverSlot = null;
+                    updateHoverLayout(null);
+                }, 50);
+            });
+        }
+
+        function cycleCarousel(direction) {
+            if (isAnimating) return;
+            const total = CAROUSEL_CARDS.length;
+            centerIndex = direction === "right" ? (centerIndex + 1) % total : (centerIndex - 1 + total) % total;
+            
+            updateCarouselLayout(false, direction);
+            renderDots();
+        }
+
+        // Initialize Carousel on page load
+        window.onload = function() {
+            initCarousel();
+        };
+
+        // Handle resize events
+        window.addEventListener('resize', () => {
+            if (!isAnimating) {
+                updateHoverLayout(activeHoverSlot);
+            }
+        });
+
+
+        // ------------------ CART SYSTEM ------------------
+        let cart = [];
+
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            const innerDiv = modal.firstElementChild;
+            
+            if (modal.classList.contains('pointer-events-none')) {
+                modal.classList.remove('pointer-events-none', 'opacity-0');
+                innerDiv.classList.remove('translate-x-full');
+            } else {
+                modal.classList.add('pointer-events-none', 'opacity-0');
+                innerDiv.classList.add('translate-x-full');
+            }
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCartUI();
+            showNotification(`เพิ่ม ${name} ลงในตะกร้าแล้ว!`);
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const emptyText = document.getElementById('empty-cart-text');
+            const totalSpan = document.getElementById('cart-total');
+            const badge = document.getElementById('cart-badge');
+            const badgeMobile = document.getElementById('cart-badge-mobile');
+
+            // Reset UI
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.appendChild(emptyText);
+                totalSpan.innerText = '฿0';
+                badge.classList.add('hidden');
+                badgeMobile.classList.add('hidden');
+                return;
+            }
+
+            let total = 0;
+            let totalQty = 0;
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                totalQty += item.qty;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "flex items-center justify-between bg-neutral-50 p-4 rounded-xl border border-neutral-100";
+                itemDiv.innerHTML = `
+                    <div>
+                        <h4 class="font-bold text-sm text-brand-950">${item.name}</h4>
+                        <p class="text-xs text-neutral-500">฿${item.price.toLocaleString()} x ${item.qty}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm font-bold text-neutral-800">฿${(item.price * item.qty).toLocaleString()}</span>
+                        <button onclick="removeFromCart('${item.name}')" class="text-red-500 hover:text-red-700 p-1">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                cartItems.appendChild(itemDiv);
+            });
+
+            totalSpan.innerText = `฿${total.toLocaleString()}`;
+            
+            // Badge Update
+            badge.innerText = totalQty;
+            badge.classList.remove('hidden');
+            badgeMobile.innerText = totalQty;
+            badgeMobile.classList.remove('hidden');
+
+            lucide.createIcons();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification("ตะกร้าสินค้ายังว่างเปล่า!");
+                return;
+            }
+            const modal = document.getElementById('cart-modal');
+            toggleCartModal();
+            cart = [];
+            updateCartUI();
+            
+            // Success dialog box
+            const successOverlay = document.createElement('div');
+            successOverlay.className = "fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4";
+            successOverlay.innerHTML = `
+                <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center space-y-4">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+                        <i data-lucide="badge-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="serif-title text-2xl font-bold text-brand-950">ขอบคุณสำหรับการสั่งซื้อ!</h3>
+                    <p class="text-xs text-neutral-500">เราได้รับข้อมูลการชำระเงินเรียบร้อยแล้ว น้ำหอมของคุณจะถูกส่งไปถึงมือใน 1-2 วันทำการ</p>
+                    <button id="close-success-dialog" class="w-full bg-brand-900 text-brand-50 py-3 rounded-xl font-bold">ตกลง</button>
+                </div>
+            `;
+            document.body.appendChild(successOverlay);
+            lucide.createIcons();
+            
+            document.getElementById('close-success-dialog').addEventListener('click', () => {
+                successOverlay.remove();
+            });
+        }
+
+        // ------------------ SCENT FINDER SYSTEM ------------------
+        let quizStep = 1;
+        let answers = { fresh: 0, floral: 0, oriental: 0, woody: 0 };
+
+        function nextStep(step, val) {
+            answers[val] += 1;
+            document.getElementById(`step-${step}`).classList.add('hidden');
+            quizStep = step + 1;
+            
+            const nextElem = document.getElementById(`step-${quizStep}`);
+            if (nextElem) {
+                nextElem.classList.remove('hidden');
+            }
+            
+            const progress = document.getElementById('quiz-progress');
+            progress.style.width = `${(quizStep / 3) * 100}%`;
+        }
+
+        function calculateResult(val) {
+            answers[val] += 1;
+            document.getElementById('step-3').classList.add('hidden');
+            
+            let maxKey = 'fresh';
+            let maxVal = -1;
+            for (const key in answers) {
+                if (answers[key] > maxVal) {
+                    maxVal = answers[key];
+                    maxKey = key;
+                }
+            }
+
+            const badge = document.getElementById('result-badge');
+            const title = document.getElementById('result-perfume');
+            const desc = document.getElementById('result-desc');
+            const buyButton = document.getElementById('add-result-to-cart');
+
+            if (maxKey === 'fresh') {
+                badge.innerText = "Fresh & Energetic";
+                title.innerText = "Jardin de Pluie (จาร์แด็ง เดอ ปลุย)";
+                desc.innerText = "คุณคู่ควรกับกลิ่นที่ให้ความรู้สึกผ่อนคลายและกระฉับกระเฉงดั่งไอฝนหลังฤดูร้อน นวัตกรรมเกลือทะเลและส้มเกรปฟรุตจะช่วยปลุกพลังในตัวคุณในทุกๆ เช้า";
+                buyButton.setAttribute('onclick', "addToCart('Jardin de Pluie', 2990); resetQuiz();");
+            } else if (maxKey === 'floral') {
+                badge.innerText = "Floral & Sweet";
+                title.innerText = "Soleil d'Ambre (โซเลล์ แดมเบรอะ)";
+                desc.innerText = "คุณคือศิลปะที่มีชีวิต! กลิ่นแอมเบอร์ผสมเกสรดอกมะลิและบวกร่วมกับเบอร์กามอต จะช่วยขับความหรูหรา อ่อนโยน และโรแมนติกที่อยู่ในสายเลือดของคุณออกมาอย่างเต็มเปี่ยม";
+                buyButton.setAttribute('onclick', "addToCart('Soleil d\'Ambre', 3450); resetQuiz();");
+            } else if (maxKey === 'oriental') {
+                badge.innerText = "Mystic & Oriental";
+                title.innerText = "Midnight Velvet (มิดไนท์ เวลเวท)";
+                desc.innerText = "เสน่ห์แห่งความลับและความน่าเย้ายวนใจ คุณเหมาะกับกลิ่นแนวเครื่องเทศผสมผสานกุหลาบตุรกีและไม้กฤษณาที่จะเพิ่มแรงดึงดูดให้กับผู้ที่อยู่ใกล้เคียงแบบเกินต้านทาน";
+                buyButton.setAttribute('onclick', "addToCart('Midnight Velvet', 3890); resetQuiz();");
+            } else {
+                badge.innerText = "Woody & Classic";
+                title.innerText = "Woodland Harmony (กลิ่นแนะนำพิเศษ)";
+                desc.innerText = "ความนิ่งสุขุม เยือกเย็น และอบอุ่นอย่างสงบ คือแก่นแท้ของกลิ่นไม้สนแซนดัลวูดและหญ้าแฝก เหมาะสำหรับมาดนักธุรกิจหรือลุคที่เป็นทางการ";
+                buyButton.setAttribute('onclick', "addToCart('Soleil d\'Ambre', 3450); resetQuiz();"); 
+            }
+
+            document.getElementById('quiz-result').classList.remove('hidden');
+        }
+
+        function resetQuiz() {
+            answers = { fresh: 0, floral: 0, oriental: 0, woody: 0 };
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+            quizStep = 1;
+            const progress = document.getElementById('quiz-progress');
+            progress.style.width = `33%`;
+        }
+
+        // ------------------ CONTACT FORM SUBMISSION ------------------
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            event.target.reset();
+            
+            const contactSuccess = document.createElement('div');
+            contactSuccess.className = "fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4";
+            contactSuccess.innerHTML = `
+                <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center space-y-4">
+                    <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mx-auto">
+                        <i data-lucide="send" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="serif-title text-2xl font-bold text-brand-950">ส่งข้อความสำเร็จแล้ว!</h3>
+                    <p class="text-xs text-neutral-500">ทีมแบรนด์แอมบาสเดอร์ของ Viescence จะติดต่อกลับทางอีเมลของคุณภายใน 24 ชั่วโมง</p>
+                    <button id="close-contact-dialog" class="w-full bg-brand-900 text-brand-50 py-3 rounded-xl font-bold">ปิดหน้าต่าง</button>
+                </div>
+            `;
+            document.body.appendChild(contactSuccess);
+            lucide.createIcons();
+
+            document.getElementById('close-contact-dialog').addEventListener('click', () => {
+                contactSuccess.remove();
+            });
+        }
+    </script>
+</body>
+</html>
